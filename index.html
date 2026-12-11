@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="鉛筆分類" />
+  <meta name="theme-color" content="#161130" />
+  <title>彩色鉛筆分類 — Pencil Sort</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="top-bar">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">✏️</span>
+        <div>
+          <h1>彩色鉛筆分類</h1>
+          <span class="sub">PENCIL SORT</span>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button id="btnMusic" class="icon-btn active" type="button" aria-label="背景音樂開關" title="背景音樂開關">🎵</button>
+        <button id="btnSound" class="icon-btn active" type="button" aria-label="音效開關" title="音效開關">🔊</button>
+        <button id="btnResetLevel" class="icon-btn" type="button" aria-label="重玩本關" title="重玩本關">↻</button>
+      </div>
+    </header>
+
+    <section class="stats-row">
+      <div class="stat-box">
+        <span class="label">LEVEL</span>
+        <strong id="levelVal" class="cyan">1</strong>
+      </div>
+      <div class="stat-box">
+        <span class="label">MOVES</span>
+        <strong id="movesVal">0</strong>
+      </div>
+      <div class="stat-box">
+        <span class="label">BEST LV</span>
+        <strong id="bestVal" class="gold">1</strong>
+      </div>
+    </section>
+
+    <main class="stage">
+      <div id="boardFrame" class="board-frame">
+        <canvas id="gameCanvas" width="400" height="500"></canvas>
+        <div id="calloutLayer" class="callout-layer" aria-live="polite"></div>
+
+        <!-- Level Clear Overlay -->
+        <div id="overlay" class="overlay">
+          <div class="overlay-card">
+            <div class="overlay-emoji" aria-hidden="true">✏️✨🎉</div>
+            <h2 id="overlayTitle">第 1 關完成！</h2>
+            <p id="overlayDesc">所有彩色鉛筆都整齊歸位啦！</p>
+            <div class="result-box">
+              <div><span>完成關卡</span><strong id="resLevel">1</strong></div>
+              <div><span>本關步數</span><strong id="resMoves">0</strong></div>
+              <div><span>最高關卡</span><strong id="resBest">1</strong></div>
+            </div>
+            <button id="btnNextLevel" class="primary-btn" type="button">挑戰下一關 ›</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="bottom-bar">
+      <button id="btnUndo" class="action-btn" type="button">↩ 撤銷</button>
+      <div id="tipText" class="tip-text">點擊筆架將同色鉛筆歸類</div>
+      <button id="btnExtraRack" class="action-btn gold-btn" type="button">➕ 加筆架</button>
+    </footer>
+  </div>
+
+  <script src="./audio.js"></script>
+  <script src="./game.js"></script>
+</body>
+</html>

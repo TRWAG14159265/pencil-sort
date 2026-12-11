@@ -1,0 +1,19 @@
+{
+  "name": "彩色鉛筆分類 — Pencil Sort",
+  "short_name": "鉛筆分類",
+  "description": "專為 iPhone 單指點擊打造的療癒彩色鉛筆分類益智遊戲",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#161130",
+  "theme_color": "#161130",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
